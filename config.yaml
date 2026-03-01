@@ -1,0 +1,46 @@
+# Svarog Configuration - Multi-Agent System for Microservice Generation
+# Version: 2.0.0
+
+llm:
+  base_url: "http://192.168.1.43:1234/v1"
+  primary_model:
+    name: "qwen/qwen3-coder-next"
+    temperature: 0.1
+  fallback_model:
+    name: "zai-org/glm-4.7-flash"
+    temperature: 0.1
+  architect_model:
+    name: "qwen/qwen3-coder-next"
+    temperature: 0.1
+  supervisor_model:
+    name: "qwen/qwen3-coder-next"
+    temperature: 0.0
+  coder_model:
+    name: "qwen/qwen3-coder-next"
+    temperature: 0.2
+  reviewer_model:
+    name: "qwen/qwen3-coder-next"
+    temperature: 0.0
+  infrastructure_model:
+    name: "qwen/qwen3-coder-next"
+    temperature: 0.0
+
+agents:
+  max_review_attempts: 3
+  require_architecture_approval: true
+  require_deployment_approval: true
+  max_reflection_cycles: 3
+
+mcp:
+  server_url: "http://localhost:8801/mcp"
+  test_runner_tool: "run_tests"
+  builder_tool: "build_image"
+
+storage:
+  checkpointer_type: "sqlite"
+  sqlite_path: "./.checkpoints/checkpoint.db"
+
+metrics:
+  token_counter_enabled: true
+  test_pass_rate_enabled: true
+  quality_score_enabled: true

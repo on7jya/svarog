@@ -1,102 +1,69 @@
 """State definition for LangGraph workflow."""
 
-from typing import List, Dict, Any, Optional
-from pydantic import BaseModel, Field
-
-from src.pydantic_models import (
-    ArchitecturalPlan,
-    TaskList,
-    GeneratedFile,
-    ReviewReport,
-    TestReport,
-    InfrastructureResult,
-)
+from typing import TypedDict, List, Dict, Any, Optional
 
 
-class WorkflowState(BaseModel):
+class WorkflowState(TypedDict):
     """Complete state of the workflow."""
     
     # Input
-    user_request: str = Field(description="Original user request")
-    openapi_spec: Optional[Dict[str, Any]] = Field(
-        default=None,
-        description="Optional OpenAPI specification"
-    )
+    user_request: str
+    openapi_spec: Optional[Dict[str, Any]]
     
     # Clarification phase
-    clarification_questions: List[str] = Field(
-        default_factory=list,
-        description="Questions for user clarification"
-    )
-    clarification_answers: Dict[str, str] = Field(
-        default_factory=dict,
-        description="User answers to clarification questions"
-    )
+    clarification_questions: List[str]
+    clarification_answers: Dict[str, str]
     
     # Architectural phase
-    architectural_plan: Optional[ArchitecturalPlan] = Field(
-        default=None,
-        description="Complete architectural plan"
-    )
+    architectural_plan: Optional[Dict[str, Any]]  # Changed from ArchitecturalPlan to dict
     
     # Supervision phase
-    tasks: List[Dict[str, Any]] = Field(
-        default_factory=list,
-        description="Tasks for parallel execution"
-    )
+    tasks: List[Dict[str, Any]]
     
     # Coding phase
-    generated_files: Dict[str, str] = Field(
-        default_factory=dict,
-        description="Generated file contents"
-    )
+    generated_files: Dict[str, str]
     
     # Review phase
-    review_report: Optional[ReviewReport] = Field(
-        default=None,
-        description="Code review report"
-    )
+    review_report: Optional[Dict[str, Any]]  # Changed from ReviewReport to dict
     
     # Infrastructure phase
-    test_results: Optional[TestReport] = Field(
-        default=None,
-        description="Test execution results"
-    )
-    build_success: bool = Field(
-        default=False,
-        description="Whether Docker build succeeded"
-    )
+    test_results: Optional[Dict[str, Any]]  # Changed from TestReport to dict
+    build_success: bool
     
     # Control flow
-    review_attempts: int = Field(default=0, description="Number of review attempts")
-    max_review_attempts: int = Field(default=3, description="Maximum review attempts")
+    review_attempts: int
+    max_review_attempts: int
     
-    human_approvals: Dict[str, bool] = Field(
-        default_factory=dict,
-        description="Human approval flags"
-    )
+    human_approvals: Dict[str, bool]
     
     # Metrics
-    metrics: Dict[str, Any] = Field(
-        default_factory=dict,
-        description="Metrics collected during workflow"
-    )
+    metrics: Dict[str, Any]
     
     # Error handling
-    error: Optional[str] = Field(default=None, description="Error message if any")
-    
-    class Config:
-        arbitrary_types_allowed = True
+    error: Optional[str]
 
 
 def create_initial_state(user_request: str) -> WorkflowState:
     """Create initial workflow state."""
-    return WorkflowState(
-        user_request=user_request,
-        metrics={
+    return {
+        "user_request": user_request,
+        "openapi_spec": None,
+        "clarification_questions": [],
+        "clarification_answers": {},
+        "architectural_plan": None,
+        "tasks": [],
+        "generated_files": {},
+        "review_report": None,
+        "test_results": None,
+        "build_success": False,
+        "review_attempts": 0,
+        "max_review_attempts": 3,
+        "human_approvals": {},
+        "metrics": {
             "total_tokens": 0,
             "llm_calls": 0,
             "start_time": None,
             "end_time": None
-        }
-    )
+        },
+        "error": None
+    }

@@ -8,13 +8,13 @@ import sys
 # Add src to path for imports
 sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
 
-from src.graph.state import WorkflowState, create_initial_state
-from src.agents.architect import ArchitectAgent
-from src.agents.supervisor import SupervisorAgent
-from src.agents.coder import CoderAgent
-from src.agents.reviewer import ReviewerAgent
-from src.agents.infrastructure import InfrastructureAgent
-from src.tools.mcp_client import MCPClient
+from .state import WorkflowState, create_initial_state
+from ..agents.architect import ArchitectAgent
+from ..agents.supervisor import SupervisorAgent
+from ..agents.coder import CoderAgent
+from ..agents.reviewer import ReviewerAgent
+from ..agents.infrastructure import InfrastructureAgent
+from ..tools.mcp_client import MCPClient
 
 
 # Create nodes
